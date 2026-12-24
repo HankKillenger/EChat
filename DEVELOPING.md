@@ -75,7 +75,10 @@ cd app && npx tsc --noEmit
 
    或在 GitHub Secrets 配置 `EXPO_TOKEN`，推送 `v*` tag 触发 `.github/workflows/release-apk.yml` 自动构建并挂到 Release。
 
-2. **落地页**：改 `landing/index.html` 顶部 `REPO_OWNER / REPO_NAME`，GitHub 仓库 Settings → Pages → Source 选 GitHub Actions；`pages.yml` 自动部署。圈子二维码内容 = `<落地页URL>?c=<6位邀请码>`。
+2. **落地页（已配置 `HankKillenger/EChat`）**：仓库 Settings → Pages → Build and deployment → Source 选 GitHub Actions（`build_type: workflow`）。两个常见坑：
+   - 新仓库需在 Settings → Environments → github-pages → Deployment branches 放行部署分支（本项目为 `master`），否则 `deploy-pages` 报 "Branch is not allowed to deploy"；
+   - Settings → Actions → Workflow permissions 需为 Read and write。
+   圈子二维码内容 = `<落地页URL>?c=<6位邀请码>`（邀请码由页面 JS 从 URL 参数读取并展示，`landing/index.html` 顶部可改 `REPO_OWNER/REPO_NAME`）。
 
 3. 用户侧链路：扫码 → 落地页下载 APK（侧载，允许一次未知来源安装）→ 复制邀请码 → 打开 app 自动识别入圈。
 
