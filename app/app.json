@@ -49,7 +49,7 @@
     "extra": {
       "apiUrl": "http://192.168.1.100:3000",
       "wsUrl": "ws://192.168.1.100:3000/ws",
-      "landingUrl": "https://YOUR_GITHUB_USER.github.io/yueju"
+      "landingUrl": "https://hankkillenger.github.io/EChat"
     }
   }
 }
