@@ -1,0 +1,21 @@
+# 约聚 dev database (docs/04 §7: single VPS, local volume; dev runs Docker locally)
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: yueju-postgres
+    environment:
+      POSTGRES_USER: yueju
+      POSTGRES_PASSWORD: yueju_dev
+      POSTGRES_DB: yueju
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U yueju -d yueju']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

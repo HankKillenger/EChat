@@ -1,0 +1,43 @@
+# Build the Android APK on EAS and attach it to a GitHub Release
+# (docs/04 §2: GitHub Releases distribution, sideload install).
+name: Build & release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci || npm install
+        working-directory: .
+
+      - name: Install app dependencies
+        run: npm install
+        working-directory: app
+
+      - name: EAS build (cloud)
+        run: npx eas-cli build --platform android --profile production --non-interactive --wait --output=./yueju.apk
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Upload APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: app/yueju.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

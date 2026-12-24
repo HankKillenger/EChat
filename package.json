@@ -1,0 +1,22 @@
+{
+  "name": "yueju",
+  "version": "0.1.0",
+  "private": true,
+  "description": "约聚 App - 熟人小圈子的共同空间（Monorepo：Expo 客户端 + Hono 服务端 + 落地页）",
+  "workspaces": [
+    "shared",
+    "server",
+    "app"
+  ],
+  "scripts": {
+    "dev:server": "npm run dev --workspace server",
+    "dev:app": "npm run start --workspace app",
+    "db:up": "docker compose -f server/docker-compose.yml up -d",
+    "db:down": "docker compose -f server/docker-compose.yml down",
+    "db:migrate": "npm run db:migrate --workspace server",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace app"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

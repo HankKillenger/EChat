@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>约聚 · 熟人小圈子的共同空间</title>
+    <meta
+      name="description"
+      content="约聚是熟人小圈子的共同空间：安静、私密、有 AI 管家打理。聊天、记忆、组局三支柱。"
+    />
+    <style>
+      :root {
+        --primary: #ff6b35;
+        --bg: #f7f7f5;
+        --text: #1f2933;
+        --subtext: #7b8794;
+        --card: #ffffff;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 48px 20px;
+      }
+      .brand {
+        font-size: 52px;
+        font-weight: 800;
+        color: var(--primary);
+        letter-spacing: 6px;
+      }
+      .slogan {
+        margin-top: 8px;
+        font-size: 15px;
+        color: var(--subtext);
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        border-radius: 20px;
+        padding: 28px;
+        margin-top: 32px;
+        box-shadow: 0 8px 24px rgba(31, 41, 51, 0.06);
+      }
+      .step {
+        font-size: 14px;
+        line-height: 1.9;
+        color: var(--text);
+        margin-bottom: 20px;
+      }
+      .step b {
+        color: var(--primary);
+      }
+      .code {
+        text-align: center;
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: 8px;
+        background: #fff3ec;
+        border: 2px dashed var(--primary);
+        border-radius: 14px;
+        padding: 18px;
+        margin: 16px 0;
+        user-select: all;
+      }
+      .code-missing {
+        text-align: center;
+        font-size: 14px;
+        color: var(--subtext);
+        padding: 18px;
+        margin: 16px 0;
+      }
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+      .download {
+        background: var(--primary);
+        color: #fff;
+      }
+      .copy {
+        background: #fff3ec;
+        color: var(--primary);
+      }
+      .copy.done {
+        background: #e6f6ec;
+        color: #1f9d55;
+      }
+      .footer {
+        margin-top: 28px;
+        font-size: 12px;
+        color: var(--subtext);
+        text-align: center;
+        line-height: 1.8;
+      }
+      a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">约聚</div>
+    <div class="slogan">熟人小圈子的共同空间 · 安静、私密、有 AI 管家打理</div>
+
+    <div class="card">
+      <div class="step">
+        <b>第一步</b>：点击下方按钮下载安装约聚（Android，测试版需允许未知来源安装）<br />
+        <b>第二步</b>：复制邀请码<br />
+        <b>第三步</b>：打开约聚，注册后自动识别邀请码加入圈子；未识别时手动输入即可
+      </div>
+
+      <button id="download" class="download" onclick="downloadApk()">
+        ⬇️ 下载约聚 APK
+      </button>
+
+      <div id="code" class="code-missing">加载邀请码中…</div>
+      <button id="copy" class="copy" onclick="copyCode()">📋 复制邀请码</button>
+    </div>
+
+    <div class="footer">
+      圈子规模 3-20 人 · 无系统推送 · 照片与账务数据最小化<br />
+      遇到问题？在
+      <a id="repoLink" href="#" target="_blank" rel="noopener">GitHub 仓库</a>
+      提交 issue
+    </div>
+
+    <script>
+      // Landing page config: set your release repository here.
+      var REPO_OWNER = 'YOUR_GITHUB_USER';
+      var REPO_NAME = 'yueju';
+
+      var inviteCode = (new URLSearchParams(location.search).get('c') || '')
+        .toUpperCase()
+        .replace(/[^0-9A-Z]/g, '')
+        .slice(0, 6);
+
+      var codeEl = document.getElementById('code');
+      if (inviteCode.length === 6) {
+        codeEl.textContent = inviteCode;
+        codeEl.className = 'code';
+      } else {
+        codeEl.textContent = '（链接中未带邀请码，请向朋友索取 6 位邀请码）';
+      }
+
+      var releaseUrl =
+        'https://github.com/' + REPO_OWNER + '/' + REPO_NAME + '/releases/latest';
+
+      function downloadApk() {
+        window.open(releaseUrl, '_blank');
+      }
+
+      function copyCode() {
+        if (inviteCode.length !== 6) return;
+        var done = function () {
+          var button = document.getElementById('copy');
+          button.textContent = '✅ 已复制';
+          button.className = 'copy done';
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(inviteCode).then(done).catch(function () {
+            fallbackCopy(inviteCode, done);
+          });
+        } else {
+          fallbackCopy(inviteCode, done);
+        }
+      }
+
+      function fallbackCopy(text, callback) {
+        var input = document.createElement('textarea');
+        input.value = text;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        try {
+          document.execCommand('copy');
+          callback();
+        } catch (error) {
+          // Manual copy remains possible: the code is selectable.
+        }
+        document.body.removeChild(input);
+      }
+
+      document.getElementById('repoLink').href =
+        'https://github.com/' + REPO_OWNER + '/' + REPO_NAME;
+    </script>
+  </body>
+</html>
