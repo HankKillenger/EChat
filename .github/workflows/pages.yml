@@ -3,7 +3,7 @@ name: Deploy landing page
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths:
       - 'landing/**'
   workflow_dispatch:
