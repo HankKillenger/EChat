@@ -31,19 +31,20 @@ jobs:
 
       - name: EAS build (cloud)
         working-directory: app
-        # eas build --json emits a JSONL event stream (not a single object),
-        # so fetch the finished build id via build:list and download the APK
-        # with the official build:download command.
+        # After --wait the CLI prints the public artifact URL
+        # ("Android app: https://expo.dev/artifacts/...apk"); grab it and
+        # download directly, avoiding eas-cli's cache directory.
         run: |
           set -e
-          npx eas-cli build --platform android --profile production --non-interactive --wait
-          BUILD_JSON=$(npx eas-cli build:list --platform android --limit 1 --json)
-          echo "$BUILD_JSON" > build-result.json
-          BUILD_ID=$(echo "$BUILD_JSON" | jq -r '.[0].id')
-          echo "finished build id: $BUILD_ID"
-          npx eas-cli build:download --build-id "$BUILD_ID" --non-interactive
-          APK_PATH=$(find . -name '*.apk' | head -n 1)
-          cp "$APK_PATH" yueju.apk
+          BUILD_OUTPUT=$(npx eas-cli build --platform android --profile production --non-interactive --wait 2>&1)
+          echo "$BUILD_OUTPUT" | tail -n 25
+          APK_URL=$(echo "$BUILD_OUTPUT" | grep -oE 'https://expo\.dev/artifacts/[^ ]+\.apk' | head -n 1)
+          if [ -z "$APK_URL" ]; then
+            echo "No APK URL found in build output"
+            exit 1
+          fi
+          echo "artifact url: $APK_URL"
+          curl -L -o yueju.apk "$APK_URL"
           ls -la yueju.apk
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
