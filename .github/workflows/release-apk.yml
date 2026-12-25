@@ -24,13 +24,25 @@ jobs:
 
       - name: Ensure EAS project exists
         working-directory: app
-        run: npx eas-cli init --non-interactive || true
+        # The Expo account owns multiple orgs; pick the personal account explicitly.
+        run: npx eas-cli init --non-interactive --account shi_yu --force || true
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: EAS build (cloud)
         working-directory: app
-        run: npx eas-cli build --platform android --profile production --non-interactive --wait --output=./yueju.apk
+        # EAS CLI 28+ only supports --output for local builds; cloud builds
+        # report the artifact URL via --json, so download it with curl.
+        run: |
+          BUILD_JSON=$(npx eas-cli build --platform android --profile production --non-interactive --wait --json)
+          echo "$BUILD_JSON" > build-result.json
+          ARTIFACT_URL=$(echo "$BUILD_JSON" | jq -r '[.artifacts.buildUrl, .artifacts.applicationArchiveUrl] | map(select(. != null)) | first')
+          if [ -z "$ARTIFACT_URL" ] || [ "$ARTIFACT_URL" = "null" ]; then
+            echo "Failed to locate artifact URL in build result"
+            exit 1
+          fi
+          curl -L -o yueju.apk "$ARTIFACT_URL"
+          ls -la yueju.apk
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
