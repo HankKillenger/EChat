@@ -49,10 +49,15 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
-      - name: Upload APK to GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: app/yueju.apk
-          generate_release_notes: true
+      - name: Publish APK to GitHub Release
+        working-directory: app
+        # workflow_dispatch has no tag, so gh release creates/updates the
+        # v0.1.0 prerelease explicitly (tag push triggers reuse this too).
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v0.1.0 yueju.apk \
+            --title "约聚 v0.1.0 (MVP M1 测试版)" \
+            --notes "M1 测试版：聊天/圈子/相册/获客闭环。服务器地址指向开发机局域网（见 DEVELOPING.md）。" \
+            --prerelease \
+            || gh release upload v0.1.0 yueju.apk --clobber
