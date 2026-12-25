@@ -145,7 +145,7 @@ export default function CircleHomeScreen() {
               onPress={() => router.push(`/chat/circle:${circle.id}` as never)}
             >
               <Text style={styles.pinnedText} numberOfLines={2}>
-                {pin.message.sender?.nickname ?? '约聚管家'}：{pin.message.content}
+                {pin.message.sender?.nickname ?? 'EChat管家'}：{pin.message.content}
               </Text>
             </Pressable>
           ))}

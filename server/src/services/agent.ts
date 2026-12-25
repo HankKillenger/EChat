@@ -29,7 +29,7 @@ export const agentService = {
         circleId,
         receiverId: null,
         type: 'agent',
-        content: `欢迎 ${nickname} 加入「${circleName}」！我是约聚管家，组局、记账、回忆都交给我打理，慢慢熟悉这里吧。`,
+        content: `欢迎 ${nickname} 加入「${circleName}」！我是EChat管家，组局、记账、回忆都交给我打理，慢慢熟悉这里吧。`,
         refs: [],
       })
       .returning();

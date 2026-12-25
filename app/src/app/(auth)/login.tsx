@@ -79,7 +79,7 @@ export default function LoginScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={styles.hero}>
-        <Text style={styles.brand}>约聚</Text>
+        <Text style={styles.brand}>EChat</Text>
         <Text style={styles.slogan}>熟人小圈子的共同空间</Text>
       </View>
 
@@ -135,7 +135,7 @@ export default function LoginScreen() {
           {busy ? (
             <ActivityIndicator color="#fff" />
           ) : (
-            <Text style={styles.submitText}>进入约聚</Text>
+            <Text style={styles.submitText}>进入EChat</Text>
           )}
         </Pressable>
 

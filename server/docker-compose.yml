@@ -1,4 +1,4 @@
-# 约聚 dev database (docs/04 §7: single VPS, local volume; dev runs Docker locally)
+# EChat dev database (docs/04 §7: single VPS, local volume; dev runs Docker locally)
 services:
   postgres:
     image: postgres:17-alpine

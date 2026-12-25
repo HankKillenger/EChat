@@ -1,4 +1,4 @@
-/** 约聚 design tokens — calm, private palette (docs/03 §1). */
+/** EChat design tokens — calm, private palette (docs/03 §1). */
 export const colors = {
   primary: '#FF6B35',
   primarySoft: '#FFE8DD',

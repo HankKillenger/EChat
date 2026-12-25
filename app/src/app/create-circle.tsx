@@ -44,7 +44,7 @@ export default function CreateCircleScreen() {
     <View style={styles.container}>
       <Text style={styles.title}>给圈子起个名字</Text>
       <Text style={styles.subtitle}>
-        圈子是约聚的基本单元（3-20 人）：同学、朋友、家人、兴趣搭子都可以
+        圈子是EChat的基本单元（3-20 人）：同学、朋友、家人、兴趣搭子都可以
       </Text>
       <TextInput
         style={styles.input}

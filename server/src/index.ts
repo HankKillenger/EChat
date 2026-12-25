@@ -12,14 +12,14 @@ import { uploadsRoutes } from './routes/uploads.js';
 import { initWebSocket } from './ws/gateway.js';
 
 /**
- * 约聚 server entry (docs/04 §1): Hono app + self-built WebSocket gateway,
+ * EChat server entry (docs/04 §1): Hono app + self-built WebSocket gateway,
  * photos served from the local volume, PostgreSQL as the single datastore.
  */
 const app = new Hono();
 
 app.use('*', cors());
 
-app.get('/', (c) => c.text('约聚 API is running'));
+app.get('/', (c) => c.text('EChat API is running'));
 
 app.route('/api/auth', authRoutes);
 app.route('/api/circles', circlesRoutes);

@@ -2,7 +2,7 @@
   "name": "yueju",
   "version": "0.1.0",
   "private": true,
-  "description": "约聚 App - 熟人小圈子的共同空间（Monorepo：Expo 客户端 + Hono 服务端 + 落地页）",
+  "description": "EChat App - 熟人小圈子的共同空间（Monorepo：Expo 客户端 + Hono 服务端 + 落地页）",
   "workspaces": [
     "shared",
     "server",

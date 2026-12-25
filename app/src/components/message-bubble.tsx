@@ -32,7 +32,7 @@ export function MessageBubble({
     return (
       <View style={styles.agentRow}>
         <View style={styles.agentBubble}>
-          <Text style={styles.agentLabel}>🤖 约聚管家</Text>
+          <Text style={styles.agentLabel}>🤖 EChat管家</Text>
           <Text style={styles.agentText}>{message.content}</Text>
         </View>
       </View>

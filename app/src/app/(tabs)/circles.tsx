@@ -79,7 +79,7 @@ export default function CirclesScreen() {
             <EmptyState
               icon="🫂"
               title="还没有加入任何圈子"
-              subtitle="圈子是约聚的基本单元，圈内成员可聊天、共享相册"
+              subtitle="圈子是EChat的基本单元，圈内成员可聊天、共享相册"
             >
               <Pressable
                 style={styles.primaryButton}

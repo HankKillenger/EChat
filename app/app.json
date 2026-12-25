@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "约聚",
+    "name": "EChat",
     "slug": "yueju",
     "version": "0.1.0",
     "orientation": "portrait",
@@ -38,7 +38,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "允许约聚访问相册，用于上传圈子照片。"
+          "photosPermission": "允许EChat访问相册，用于上传圈子照片。"
         }
       ]
     ],

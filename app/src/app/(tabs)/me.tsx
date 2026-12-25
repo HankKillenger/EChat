@@ -29,7 +29,7 @@ export default function MeScreen() {
         <View style={styles.card}>
           <Text style={styles.cardIcon}>🤖</Text>
           <View style={styles.cardBody}>
-            <Text style={styles.cardTitle}>约聚管家（AI agent）</Text>
+            <Text style={styles.cardTitle}>EChat管家（AI agent）</Text>
             <Text style={styles.cardSubtitle}>
               组局协调 · 降噪摘要 · 周报回忆（即将上线）
             </Text>
@@ -54,7 +54,7 @@ export default function MeScreen() {
         </Pressable>
       </View>
 
-      <Text style={styles.version}>约聚 v0.1.0 · MVP 测试版 · 无系统推送</Text>
+      <Text style={styles.version}>EChat v0.1.0 · MVP 测试版 · 无系统推送</Text>
     </View>
   );
 }
