@@ -44,8 +44,9 @@ npm start                    # Expo dev server（Expo Go 扫码，或 adb 直连
 ```
 
 - API/WS 地址在 `app/app.json` → `extra.apiUrl / wsUrl`：
-  - 真机：改成电脑局域网 IP，如 `http://192.168.1.100:3000`
+  - 真机：改成电脑局域网 IP（本机 WiFi 实测 `192.168.0.113:3000`，已配置；换网络后用 `ipconfig` 重新确认并改回）
   - Android 模拟器：`http://10.0.2.2:3000`
+- 真机联调前置条件：电脑防火墙放行 Node.js 入站（本机已有规则）；后端 `npm run dev` 保持运行；手机与电脑同一 WiFi。
 - 首启剪贴板识别：复制 6 位邀请码后打开 app 自动弹窗入圈；未识别走「加入圈子」页手动输入兜底。
 
 ### 4. 全链路验收
