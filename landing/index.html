@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>约聚 · 熟人小圈子的共同空间</title>
+    <title>EChat · 熟人小圈子的共同空间</title>
     <meta
       name="description"
-      content="约聚是熟人小圈子的共同空间：安静、私密、有 AI 管家打理。聊天、记忆、组局三支柱。"
+      content="EChat是熟人小圈子的共同空间：安静、私密、有 AI 管家打理。聊天、记忆、组局三支柱。"
     />
     <style>
       :root {
@@ -116,18 +116,18 @@
     </style>
   </head>
   <body>
-    <div class="brand">约聚</div>
+    <div class="brand">EChat</div>
     <div class="slogan">熟人小圈子的共同空间 · 安静、私密、有 AI 管家打理</div>
 
     <div class="card">
       <div class="step">
-        <b>第一步</b>：点击下方按钮下载安装约聚（Android，测试版需允许未知来源安装）<br />
+        <b>第一步</b>：点击下方按钮下载安装EChat（Android，测试版需允许未知来源安装）<br />
         <b>第二步</b>：复制邀请码<br />
-        <b>第三步</b>：打开约聚，注册后自动识别邀请码加入圈子；未识别时手动输入即可
+        <b>第三步</b>：打开EChat，注册后自动识别邀请码加入圈子；未识别时手动输入即可
       </div>
 
       <button id="download" class="download" onclick="downloadApk()">
-        ⬇️ 下载约聚 APK
+        ⬇️ 下载EChat APK
       </button>
 
       <div id="code" class="code-missing">加载邀请码中…</div>
@@ -145,6 +145,8 @@
       // Landing page config: set your release repository here.
       var REPO_OWNER = 'HankKillenger';
       var REPO_NAME = 'EChat';
+      // Pre-releases are not served by /releases/latest, so pin the tag.
+      var RELEASE_TAG = 'v0.1.0';
 
       var inviteCode = (new URLSearchParams(location.search).get('c') || '')
         .toUpperCase()
@@ -160,7 +162,12 @@
       }
 
       var releaseUrl =
-        'https://github.com/' + REPO_OWNER + '/' + REPO_NAME + '/releases/latest';
+        'https://github.com/' +
+        REPO_OWNER +
+        '/' +
+        REPO_NAME +
+        '/releases/tag/' +
+        RELEASE_TAG;
 
       function downloadApk() {
         window.open(releaseUrl, '_blank');
